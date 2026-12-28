@@ -8,4 +8,4 @@ It does not claim that a route is safe or predict crime.
 
 ## Tracks
 - Research: scenarios, labels, dataset, experiments and evaluation
-- Software: map, replay, API and model inference
+- Software: map, replay, API and model inference.
