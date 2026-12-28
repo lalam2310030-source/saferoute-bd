@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SafeRoute BD | Route map prototype</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script defer src="js/app.js"></script>
+  </head>
+  <body>
+    <header class="page-header">
+      <p class="eyebrow">SafeRoute BD</p>
+      <h1>Route map prototype</h1>
+      <p>Explore route endpoints in Dhaka and Gazipur.</p>
+    </header>
+    <main>
+      <section class="panel" aria-labelledby="route-heading">
+        <h2 id="route-heading">Plan a route</h2>
+        <p id="coordinate-help">Enter decimal coordinates. Latitude: −90 to 90. Longitude: −180 to 180.</p>
+        <form id="route-form" aria-describedby="coordinate-help" novalidate>
+          <fieldset>
+            <legend>Origin</legend>
+            <label for="origin-lat">Latitude</label>
+            <input id="origin-lat" name="origin_lat" type="number" step="any" min="-90" max="90" required>
+            <label for="origin-lon">Longitude</label>
+            <input id="origin-lon" name="origin_lon" type="number" step="any" min="-180" max="180" required>
+          </fieldset>
+          <fieldset>
+            <legend>Destination</legend>
+            <label for="destination-lat">Latitude</label>
+            <input id="destination-lat" name="destination_lat" type="number" step="any" min="-90" max="90" required>
+            <label for="destination-lon">Longitude</label>
+            <input id="destination-lon" name="destination_lon" type="number" step="any" min="-180" max="180" required>
+          </fieldset>
+          <button type="submit">Find Route</button>
+        </form>
+        <p id="status" class="message" role="status" aria-live="polite" aria-atomic="true">Enter endpoints to find a driving route using the fastest preference.</p>
+        <p id="route-summary" hidden></p>
+        <noscript><p>Enable JavaScript to use the map and coordinate form.</p></noscript>
+      </section>
+      <section class="map-panel" aria-labelledby="map-heading">
+        <h2 id="map-heading">Map</h2>
+        <p id="map-status" role="status" aria-live="polite">Loading map…</p>
+        <div id="map" aria-label="Interactive route map"></div>
+      </section>
+    </main>
+  </body>
+</html>
