@@ -1,1 +1,1 @@
-route_family_id,area,origin_name,destination_name,origin_lat,origin_lon,destination_lat,destination_lon,route_source,route_version,selection_status,notes
+route_family_id,area,origin_name,destination_name,origin_lat,origin_lon,destination_lat,destination_lon,route_source,route_version,selection_status,verification_status,origin_osm_url,destination_osm_url,route_check_status,verified_at,notes

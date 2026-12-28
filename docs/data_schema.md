@@ -16,8 +16,17 @@
 | `destination_lon` | Longitude of the route destination. |
 | `route_source` | Source used to obtain or define the route, such as OSRM route geometry with OpenStreetMap road-network context. |
 | `route_version` | Identifier or version for the route geometry or route record, when available. |
-| `selection_status` | Whether the route is the planned/accepted route or an available alternative for the family. |
+| `selection_status` | Route role only. Allowed values: `planned` (proposed planned route), `accepted` (route accepted for the family), or `available_alternative` (an available alternative in the family). |
+| `verification_status` | Verification state. Allowed values: `pending` (verification is not complete), `verified` (both endpoint names and coordinates are confirmed against their exact OSM source pages and the route check is `routable`), or `unresolved` (verification was attempted but a required fact or route check could not be confirmed). |
+| `origin_osm_url` | Direct URL of the exact OpenStreetMap node, way, or relation source page used to verify the origin name and coordinates. Leave empty until a source is identified; do not invent links. |
+| `destination_osm_url` | Direct URL of the exact OpenStreetMap node, way, or relation source page used to verify the destination name and coordinates. Leave empty until a source is identified; do not invent links. |
+| `route_check_status` | Route-source check result. Allowed values: `not_checked` (no check completed), `routable` (the documented route source returned a usable path for the pair), or `unavailable` (the check could not establish a usable path, including service failure or no route returned). Record the reason in `notes`. |
+| `verified_at` | Date on which endpoint verification and the successful route check were completed, in `YYYY-MM-DD` format. Required when `verification_status` is `verified`; otherwise leave empty. |
 | `notes` | Brief relevant context about the route record. Do not use this field to infer safety or driver intent. |
+
+### Verification rules
+
+Route role and verification state are independent. A `planned`, `accepted`, or `available_alternative` route may still have verification pending or unresolved. A `verified` record must include both exact OSM source URLs, a `routable` route check, and `verified_at`. Record source retrieval dates and route-check details in `notes`, including the reason for any unresolved verification or unavailable route. These fields describe source verification and routing availability; they do not label crime, danger, or safety.
 
 ### Route-family grouping
 
